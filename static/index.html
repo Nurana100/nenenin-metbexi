@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nənənin mətbəxi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B2%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pom" viewBox="0 0 48 48">
+    <circle cx="24" cy="28" r="15" fill="currentColor" stroke="none"/>
+    <path d="M16 16l4 5 4-7 4 7 4-5-1-5H17z" fill="currentColor" stroke="none"/>
+    <path style="fill:none;stroke:var(--bg);stroke-width:2;stroke-linecap:round" d="M24 21v15M16 27c4 3 12 3 16 0"/>
+  </symbol>
+</svg>
+
+<div class="shell">
+  <header class="top">
+    <div class="brand">
+      <svg class="mark"><use href="#pom"/></svg>
+      <div>
+        <h1>Nənənin mətbəxi</h1>
+        <p data-i18n="tagline"></p>
+      </div>
+    </div>
+    <div class="tools">
+      <select id="lang" aria-label="Language">
+        <option value="en-US">English</option>
+        <option value="az-AZ">Azərbaycanca</option>
+        <option value="tr-TR">Türkçe</option>
+        <option value="ru-RU">Русский</option>
+        <option value="de-DE">Deutsch</option>
+        <option value="fr-FR">Français</option>
+        <option value="es-ES">Español</option>
+        <option value="it-IT">Italiano</option>
+        <option value="pt-BR">Português</option>
+        <option value="zh-CN">中文</option>
+        <option value="ja-JP">日本語</option>
+        <option value="ko-KR">한국어</option>
+        <option value="ar-SA">العربية</option>
+        <option value="hi-IN">हिन्दी</option>
+      </select>
+      <button class="btn-icon" id="readToggle" type="button" aria-pressed="true" data-i18n-title="readAloud">
+        <svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><line class="slash" x1="3" y1="3" x2="21" y2="21"/></svg>
+      </button>
+      <button class="btn-icon" id="handsfree" type="button" aria-pressed="false" data-i18n-title="handsfree">
+        <svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>
+      </button>
+      <button class="btn-icon" id="theme" type="button" data-i18n-title="theme">
+        <svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="rug"></div>
+
+  <main class="grid">
+    <section class="chat">
+      <div id="log"><div id="welcome"></div></div>
+      <div id="timers" class="timers"></div>
+      <div class="voicebar">
+        <span id="status"></span>
+        <div class="vb-actions">
+          <button class="btn small" id="pause" type="button" disabled>
+            <svg class="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span></span>
+          </button>
+          <button class="btn small stop" id="stop" type="button" disabled>
+            <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+            <span data-i18n="stop"></span>
+          </button>
+        </div>
+      </div>
+      <div class="composer">
+        <button class="mic" id="mic" type="button" data-i18n-title="micTitle">
+          <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        </button>
+        <button class="round" id="photoBtn" type="button" data-i18n-title="photoBtn">
+          <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </button>
+        <input type="file" id="photoInput" accept="image/*" hidden>
+        <input type="text" id="text" dir="auto" autocomplete="off" data-i18n-ph="placeholder">
+        <button class="send" id="send" type="button" data-i18n-title="send">
+          <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <aside class="board">
+      <section class="panel" id="recipePanel">
+        <h2 data-i18n="cooking"></h2>
+        <div id="recipeBody"></div>
+      </section>
+      <section class="panel">
+        <h2 data-i18n="shopping"></h2>
+        <div id="listBody"></div>
+        <form id="addForm" class="addrow">
+          <input id="addItem" autocomplete="off" data-i18n-ph="addPlaceholder">
+          <button class="btn" type="submit" data-i18n="add"></button>
+        </form>
+        <div class="row">
+          <button class="btn small" id="copyList" type="button" data-i18n="copy"></button>
+          <button class="btn small" id="clearList" type="button" data-i18n="clear"></button>
+        </div>
+      </section>
+      <section class="panel">
+        <h2 data-i18n="savedTitle"></h2>
+        <div id="savedBody"></div>
+      </section>
+    </aside>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
