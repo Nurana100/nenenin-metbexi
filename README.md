@@ -136,7 +136,7 @@ http://localhost:8080
 
 Allow microphone access when prompted to use voice interaction.
 
-## 🍳 How to Use
+## How to Use
 
 1. Open the application in your browser.
 2. Choose your preferred language.
